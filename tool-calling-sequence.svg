@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seqArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="retArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc" rx="12"/>
+  <text x="480" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">End-to-End Tool Calling Sequence Diagram (HTTP &amp; JSON Flow)</text>
+
+  <!-- Lifelines Headers -->
+  <rect x="55" y="60" width="140" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="125" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">User / Client</text>
+
+  <rect x="295" y="60" width="165" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="377" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Host Orchestrator</text>
+
+  <rect x="555" y="60" width="155" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="632" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">LLM API</text>
+
+  <rect x="785" y="60" width="140" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="855" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">External DB / API</text>
+
+  <!-- Vertical Dashed Lifelines -->
+  <line x1="125" y1="104" x2="125" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="377" y1="104" x2="377" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="632" y1="104" x2="632" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="855" y1="104" x2="855" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Step 1 -->
+  <line x1="125" y1="145" x2="372" y2="145" stroke="#1e293b" stroke-width="2" marker-end="url(#seqArrow)"/>
+  <text x="250" y="137" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1. POST /chat ("Find lab for 25 on Dec 10")</text>
+
+  <!-- Step 2 -->
+  <line x1="377" y1="190" x2="627" y2="190" stroke="#1e293b" stroke-width="2" marker-end="url(#seqArrow)"/>
+  <text x="505" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">2. messages[] + tools[] (JSON Schema)</text>
+
+  <!-- Step 3 -->
+  <line x1="632" y1="240" x2="382" y2="240" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#retArrow)"/>
+  <text x="505" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">3. tool_calls: check_room_availability(call_91a)</text>
+
+  <!-- Step 4 -->
+  <line x1="377" y1="290" x2="850" y2="290" stroke="#1e293b" stroke-width="2" marker-end="url(#seqArrow)"/>
+  <text x="615" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4. Validate params &amp; execute SQL / REST query</text>
+
+  <!-- Step 5 -->
+  <line x1="855" y1="340" x2="382" y2="340" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#retArrow)"/>
+  <text x="615" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">5. Return {"available_rooms": ["Lab 304"]}</text>
+
+  <!-- Step 6 -->
+  <line x1="377" y1="390" x2="627" y2="390" stroke="#1e293b" stroke-width="2" marker-end="url(#seqArrow)"/>
+  <text x="505" y="382" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">6. Append role:"tool" (call_91a) &amp; re-invoke LLM</text>
+
+  <!-- Step 7 -->
+  <line x1="632" y1="435" x2="382" y2="435" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#retArrow)"/>
+  <text x="505" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">7. Final natural language answer (stop)</text>
+
+  <!-- Step 8 -->
+  <line x1="377" y1="475" x2="130" y2="475" stroke="#2563eb" stroke-width="2" marker-end="url(#retArrow)"/>
+  <text x="250" y="467" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">8. HTTP 200 OK ("Lab 304 is available...")</text>
+
+  <text x="480" y="520" text-anchor="middle" font-size="12" fill="#64748b">Student ID: 74091 | Technical Presentation – Team Project IT | Topic A19</text>
+</svg>
