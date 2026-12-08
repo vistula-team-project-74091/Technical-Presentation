@@ -69,9 +69,9 @@ This presentation explains how a language model moves from generating text to tr
 
 ## Links
 
-* GitHub repository: \[add URL]
-* YouTube recording (unlisted): \[add URL]
-* PowerPoint presentation: \[add URL]
+* GitHub repository: 
+* YouTube recording (unlisted): 
+* PowerPoint presentation: 
 
 These three links are also submitted individually in Platon.
 
