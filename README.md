@@ -70,7 +70,7 @@ This presentation explains how a language model moves from generating text to tr
 ## Links
 
 * GitHub repository: https://github.com/vistula-team-project-74091/Technical-Presentation
-* YouTube recording (unlisted): 
+* YouTube recording (unlisted): https://youtu.be/LtOYO3Z35cI
 * PowerPoint presentation: https://github.com/vistula-team-project-74091/Technical-Presentation/blob/main/A19-AI-Agents-and-Tool-Calling-74091.pptx
 
 These three links are also submitted individually in Platon.
