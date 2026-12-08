@@ -69,7 +69,7 @@ This presentation explains how a language model moves from generating text to tr
 
 ## Links
 
-* GitHub repository: 
+* GitHub repository: https://github.com/vistula-team-project-74091/Technical-Presentation
 * YouTube recording (unlisted): 
 * PowerPoint presentation: 
 
